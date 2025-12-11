@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RNDC Web Service Tester</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <textarea id="xml-input" placeholder="Pega aquí el XML de la solicitud..."></textarea>
+            <button id="send-button">Enviar request</button>
+        </div>
+        <div class="right-panel">
+            <textarea id="xml-output" readonly placeholder="Respuesta del RNDC aparecerá aquí..."></textarea>
+        </div>
+    </div>
+    <script>
+        const button = document.getElementById('send-button');
+        const inputTextarea = document.getElementById('xml-input');
+        const outputTextarea = document.getElementById('xml-output');
+
+        button.addEventListener('click', async () => {
+            const formData = new FormData();
+            formData.append('xml_body', inputTextarea.value);
+
+            try {
+                const response = await fetch('/enviar', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+                outputTextarea.value = data.response_text;
+            } catch (error) {
+                outputTextarea.value = 'Error: ' + error.message;
+            }
+        });
+    </script>
+</body>
+</html>
